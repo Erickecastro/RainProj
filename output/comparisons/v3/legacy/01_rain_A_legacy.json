@@ -1,0 +1,18 @@
+{
+  "texture": "detailed",
+  "seed": 123,
+  "comparison_gain": 0.45815227104563416,
+  "rms_target": 0.015,
+  "purpose": "Isolated audition, fixed gain for comparable RMS and peak <= 0.3",
+  "decoded_wav": {
+    "file": "output/comparisons/v3/legacy/01_rain_A_legacy.wav",
+    "frames": 1440000,
+    "duration": 30.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.08184385299682617,
+    "rms": 0.01499999999961131,
+    "channel_correlation": 0.32598191317840236
+  }
+}
