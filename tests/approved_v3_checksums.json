@@ -1,0 +1,13 @@
+{
+  "duration": 0.75,
+  "seed": 123,
+  "presets": {
+    "gentle-rain": "cf00d9b5e9bf2c55af9e37ab8e83df282e3ff10f4123f0629755f6df001bdfb6",
+    "rain-window": "8b8c443dcfb15977b4401eb5a17bc949e02e4ba53c538c77b3fa4f2f7a52c036",
+    "cozy-bedroom": "11112c1807e7a5a0b4161160875cc3c112a71286a7c916ca9c2bc4db4e7b2c67",
+    "forest-rain": "c5a95aba4bbd1e60891a222ea6e91a876b8f44a61499fb2ad103fa855fee1c08",
+    "car-rain": "6f9dc18b45d27e19708f73aa0065abdaf0bae65676942b7ec4ba9245754c78f8",
+    "wooden-cabin": "eeddb90d788b1a7c73ed99adf6d5e239b2697c35359d840e595e2b1000e3d4ee",
+    "thunder_distant": "1a981975e341e3922cedcb37cb6c947ed69b92d6aeea862d569f2f952c0c74ab"
+  }
+}
