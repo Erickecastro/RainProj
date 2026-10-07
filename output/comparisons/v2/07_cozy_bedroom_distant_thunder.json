@@ -1,0 +1,97 @@
+{
+  "engine_version": "2",
+  "seed": 31,
+  "duration": 45,
+  "sample_rate": 48000,
+  "frames": 2160000,
+  "channels": 2,
+  "subtype": "PCM_24",
+  "settings": {
+    "name": "cozy-bedroom",
+    "rain": {
+      "gain": 0.15,
+      "brightness": 0.4,
+      "variation": 0.08,
+      "texture": "detailed",
+      "micro_rate": 95
+    },
+    "drops": [
+      {
+        "surface": "glass",
+        "rate": 2.2,
+        "gain": 0.04,
+        "distance": [
+          0.35,
+          0.85
+        ],
+        "pan": [
+          -0.5,
+          0.5
+        ],
+        "acoustics": "room"
+      }
+    ],
+    "environment": {
+      "cutoff": 2100,
+      "gain": 0.67,
+      "interior_cutoff": 6500,
+      "reflections": [
+        [
+          0.028,
+          0.08
+        ],
+        [
+          0.047,
+          0.045
+        ],
+        [
+          0.083,
+          0.025
+        ]
+      ],
+      "room_tone": 0.004,
+      "foliage": 0
+    },
+    "thunder": "distant",
+    "wind": 0
+  },
+  "thunder_events": [
+    {
+      "time": 10.557203657013849,
+      "mode": "distant",
+      "style": "layered",
+      "duration": 15.894872288122016,
+      "pulses": 9,
+      "body_cutoff": 351.4085794829174
+    },
+    {
+      "time": 28.21662630682941,
+      "mode": "distant",
+      "style": "rumble",
+      "duration": 15.778296887657813,
+      "pulses": 3,
+      "body_cutoff": 235.27019841805352
+    }
+  ],
+  "drop_events": [
+    {
+      "surface": "glass",
+      "events": 93
+    }
+  ],
+  "peak_before": 0.10162380673740061,
+  "peak": 0.10162380673740061,
+  "rms": 0.015252884047960179,
+  "attenuation_db": 0.0,
+  "decoded_wav": {
+    "file": "output/comparisons/v2/07_cozy_bedroom_distant_thunder.wav",
+    "frames": 2160000,
+    "duration": 45.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.1016237735748291,
+    "rms": 0.015252884049304789,
+    "channel_correlation": 0.3989793947435638
+  }
+}
