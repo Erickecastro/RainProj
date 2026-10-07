@@ -1,0 +1,1 @@
+"""Legacy synthesis implementations."""
