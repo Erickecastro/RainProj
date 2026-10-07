@@ -1,0 +1,16 @@
+{
+  "source": "output/comparisons/v2/08_forest_gentle.wav",
+  "comparison_gain": 0.95,
+  "note": "RMS matched for audition only; production does not normalize loudness.",
+  "decoded_wav": {
+    "file": "output/comparisons/v2/ab/forest_intensity_before.wav",
+    "frames": 2160000,
+    "duration": 45.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.18177032470703125,
+    "rms": 0.03553670470605553,
+    "channel_correlation": 0.33183408494040934
+  }
+}
