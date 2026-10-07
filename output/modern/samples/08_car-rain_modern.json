@@ -1,0 +1,101 @@
+{
+  "engine_version": "3",
+  "synthesis": "experimental",
+  "seed": 123,
+  "duration": 30,
+  "sample_rate": 48000,
+  "frames": 1440000,
+  "channels": 2,
+  "subtype": "PCM_24",
+  "settings": {
+    "name": "car-rain",
+    "rain": {
+      "gain": 0.14,
+      "brightness": 0.45,
+      "variation": 0.1,
+      "texture": "field",
+      "micro_rate": 95
+    },
+    "drops": [
+      {
+        "surface": "car-roof",
+        "rate": 15,
+        "gain": 0.11,
+        "distance": [
+          0.05,
+          0.4
+        ],
+        "pan": [
+          -0.35,
+          0.35
+        ],
+        "acoustics": "room",
+        "model": "experimental"
+      },
+      {
+        "surface": "glass",
+        "rate": 7,
+        "gain": 0.065,
+        "distance": [
+          0.15,
+          0.65
+        ],
+        "pan": [
+          -0.85,
+          0.85
+        ],
+        "acoustics": "room",
+        "model": "experimental"
+      }
+    ],
+    "environment": {
+      "cutoff": 1700,
+      "gain": 0.5,
+      "interior_cutoff": 4200,
+      "reflections": [
+        [
+          0.007,
+          0.13
+        ],
+        [
+          0.013,
+          0.075
+        ],
+        [
+          0.023,
+          0.04
+        ]
+      ],
+      "room_tone": 0.003,
+      "foliage": 0
+    },
+    "thunder": "none",
+    "wind": 0
+  },
+  "thunder_events": [],
+  "drop_events": [
+    {
+      "surface": "car-roof",
+      "events": 450
+    },
+    {
+      "surface": "glass",
+      "events": 219
+    }
+  ],
+  "peak_before": 0.09177581378055236,
+  "peak": 0.09177581378055236,
+  "rms": 0.007842548557585748,
+  "attenuation_db": 0.0,
+  "decoded_wav": {
+    "file": "output/modern/samples/08_car-rain_modern.wav",
+    "frames": 1440000,
+    "duration": 30.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.09177589416503906,
+    "rms": 0.00784254853005618,
+    "channel_correlation": 0.6942530172254638
+  }
+}
