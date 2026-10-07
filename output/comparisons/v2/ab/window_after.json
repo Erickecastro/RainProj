@@ -1,0 +1,16 @@
+{
+  "source": "output/comparisons/v2/02_rain_window.wav",
+  "comparison_gain": 0.95,
+  "note": "RMS matched for audition only; production does not normalize loudness.",
+  "decoded_wav": {
+    "file": "output/comparisons/v2/ab/window_after.wav",
+    "frames": 2160000,
+    "duration": 45.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.24713659286499023,
+    "rms": 0.028049424776016654,
+    "channel_correlation": 0.391069422981798
+  }
+}
