@@ -1,0 +1,103 @@
+{
+  "engine_version": "2",
+  "seed": 123,
+  "duration": 45,
+  "sample_rate": 48000,
+  "frames": 2160000,
+  "channels": 2,
+  "subtype": "PCM_24",
+  "settings": {
+    "name": "forest-rain",
+    "rain": {
+      "gain": 0.13260000000000002,
+      "brightness": 0.62,
+      "variation": 0.119,
+      "texture": "detailed",
+      "micro_rate": 52.25000000000001
+    },
+    "drops": [
+      {
+        "surface": "leaf",
+        "rate": 9.9,
+        "gain": 0.105,
+        "distance": [
+          0.1,
+          1.3
+        ],
+        "pan": [
+          -0.85,
+          0.85
+        ],
+        "acoustics": "direct"
+      },
+      {
+        "surface": "leaf",
+        "rate": 0.77,
+        "gain": 0.14,
+        "distance": [
+          0,
+          0.25
+        ],
+        "pan": [
+          -0.6,
+          0.6
+        ],
+        "acoustics": "direct"
+      },
+      {
+        "surface": "generic",
+        "rate": 2.75,
+        "gain": 0.055,
+        "distance": [
+          0.7,
+          1.8
+        ],
+        "pan": [
+          -0.85,
+          0.85
+        ],
+        "acoustics": "direct"
+      }
+    ],
+    "environment": {
+      "cutoff": 14500,
+      "gain": 1,
+      "interior_cutoff": 9000,
+      "reflections": [],
+      "room_tone": 0,
+      "foliage": 0.2
+    },
+    "thunder": "none",
+    "wind": 0.045
+  },
+  "thunder_events": [],
+  "drop_events": [
+    {
+      "surface": "leaf",
+      "events": 484
+    },
+    {
+      "surface": "leaf",
+      "events": 33
+    },
+    {
+      "surface": "generic",
+      "events": 117
+    }
+  ],
+  "peak_before": 0.19133708004783445,
+  "peak": 0.19133708004783445,
+  "rms": 0.03740705756343513,
+  "attenuation_db": 0.0,
+  "decoded_wav": {
+    "file": "output/comparisons/v2/08_forest_gentle.wav",
+    "frames": 2160000,
+    "duration": 45.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.19133710861206055,
+    "rms": 0.03740705754829845,
+    "channel_correlation": 0.3318340836564803
+  }
+}
