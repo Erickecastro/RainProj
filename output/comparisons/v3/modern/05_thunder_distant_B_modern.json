@@ -1,0 +1,26 @@
+{
+  "seed": 123,
+  "mode": "distant",
+  "model": "experimental",
+  "audition_start": 2,
+  "style": "distributed-channel",
+  "duration": 13.518528861635888,
+  "segments": 219,
+  "nearest_distance_m": 5378.34125545895,
+  "farthest_distance_m": 8300.19665500006,
+  "arrival_span_s": 8.518528861635888,
+  "comparison_gain": 3.654943926343308,
+  "rms_target": 0.015,
+  "purpose": "Isolated audition, fixed gain for comparable RMS and peak <= 0.3",
+  "decoded_wav": {
+    "file": "output/comparisons/v3/modern/05_thunder_distant_B_modern.wav",
+    "frames": 1440000,
+    "duration": 30.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.2267155647277832,
+    "rms": 0.015000000011555109,
+    "channel_correlation": 0.9917038226353274
+  }
+}
