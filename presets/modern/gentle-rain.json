@@ -1,0 +1,21 @@
+{
+  "name": "gentle-rain",
+  "rain": {
+    "gain": 0.16,
+    "brightness": 0.5,
+    "variation": 0.1,
+    "texture": "field"
+  },
+  "drops": {
+    "rate": 0.7,
+    "surface": "generic",
+    "gain": 0.025,
+    "model": "modern"
+  },
+  "environment": {
+    "cutoff": 14000,
+    "gain": 1
+  },
+  "thunder": "none",
+  "wind": 0
+}
