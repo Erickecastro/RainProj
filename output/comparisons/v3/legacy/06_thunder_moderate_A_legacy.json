@@ -1,0 +1,24 @@
+{
+  "seed": 123,
+  "mode": "moderate",
+  "model": "current",
+  "audition_start": 2,
+  "style": "rolling",
+  "duration": 7.957478659818893,
+  "pulses": 7,
+  "body_cutoff": 549.1619427476751,
+  "comparison_gain": 1.6215813154826206,
+  "rms_target": 0.013484390703200264,
+  "purpose": "Isolated audition, fixed gain for comparable RMS and peak <= 0.3",
+  "decoded_wav": {
+    "file": "output/comparisons/v3/legacy/06_thunder_moderate_A_legacy.wav",
+    "frames": 1440000,
+    "duration": 30.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.16003131866455078,
+    "rms": 0.013484390738412734,
+    "channel_correlation": 0.9652121559316448
+  }
+}
