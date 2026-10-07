@@ -1,0 +1,52 @@
+{
+  "name": "window",
+  "rain": {
+    "gain": 0.13,
+    "brightness": 0.55,
+    "variation": 0.12,
+    "texture": "field",
+    "micro_rate": 95
+  },
+  "drops": [
+    {
+      "surface": "glass",
+      "rate": 11,
+      "gain": 0.095,
+      "distance": [
+        0,
+        0.5
+      ],
+      "pan": [
+        -0.65,
+        0.65
+      ],
+      "acoustics": "direct",
+      "model": "modern"
+    },
+    {
+      "surface": "generic",
+      "rate": 3,
+      "gain": 0.05,
+      "distance": [
+        0.7,
+        1.5
+      ],
+      "pan": [
+        -0.8,
+        0.8
+      ],
+      "acoustics": "outside",
+      "model": "modern"
+    }
+  ],
+  "environment": {
+    "cutoff": 7500,
+    "gain": 0.85,
+    "interior_cutoff": 9000,
+    "reflections": [],
+    "room_tone": 0,
+    "foliage": 0
+  },
+  "thunder": "none",
+  "wind": 0
+}
