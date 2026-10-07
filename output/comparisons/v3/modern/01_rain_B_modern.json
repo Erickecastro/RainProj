@@ -1,0 +1,18 @@
+{
+  "texture": "field",
+  "seed": 123,
+  "comparison_gain": 0.7036189336879418,
+  "rms_target": 0.015,
+  "purpose": "Isolated audition, fixed gain for comparable RMS and peak <= 0.3",
+  "decoded_wav": {
+    "file": "output/comparisons/v3/modern/01_rain_B_modern.wav",
+    "frames": 1440000,
+    "duration": 30.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.08901238441467285,
+    "rms": 0.014999999974786585,
+    "channel_correlation": 0.38826140768937395
+  }
+}
