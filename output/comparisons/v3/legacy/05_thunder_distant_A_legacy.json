@@ -1,0 +1,24 @@
+{
+  "seed": 123,
+  "mode": "distant",
+  "model": "current",
+  "audition_start": 2,
+  "style": "rolling",
+  "duration": 10.484389169220004,
+  "pulses": 7,
+  "body_cutoff": 255.25757964361782,
+  "comparison_gain": 2.428463688370511,
+  "rms_target": 0.015,
+  "purpose": "Isolated audition, fixed gain for comparable RMS and peak <= 0.3",
+  "decoded_wav": {
+    "file": "output/comparisons/v3/legacy/05_thunder_distant_A_legacy.wav",
+    "frames": 1440000,
+    "duration": 30.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.16541600227355957,
+    "rms": 0.014999999971798902,
+    "channel_correlation": 0.9933094924573084
+  }
+}
