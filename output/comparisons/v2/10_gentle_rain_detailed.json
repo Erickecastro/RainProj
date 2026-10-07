@@ -1,0 +1,47 @@
+{
+  "engine_version": "2",
+  "seed": 123,
+  "duration": 45,
+  "sample_rate": 48000,
+  "frames": 2160000,
+  "channels": 2,
+  "subtype": "PCM_24",
+  "settings": {
+    "name": "gentle-rain",
+    "rain": {
+      "gain": 0.16,
+      "brightness": 0.5,
+      "variation": 0.1,
+      "texture": "detailed"
+    },
+    "drops": {
+      "rate": 0.7,
+      "surface": "generic",
+      "gain": 0.025,
+      "model": "classic"
+    },
+    "environment": {
+      "cutoff": 14000,
+      "gain": 1
+    },
+    "thunder": "none",
+    "wind": 0
+  },
+  "thunder_events": [],
+  "drop_events": [],
+  "peak_before": 0.2331588450176939,
+  "peak": 0.2331588450176939,
+  "rms": 0.041677290240495206,
+  "attenuation_db": 0.0,
+  "decoded_wav": {
+    "file": "output/comparisons/v2/10_gentle_rain_detailed.wav",
+    "frames": 2160000,
+    "duration": 45.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.23315882682800293,
+    "rms": 0.04167729023355003,
+    "channel_correlation": 0.3246734097520675
+  }
+}
