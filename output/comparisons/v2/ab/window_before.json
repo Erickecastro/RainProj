@@ -1,0 +1,16 @@
+{
+  "source": "output/legacy/reference_v1/window_45s_seed123.wav",
+  "comparison_gain": 0.8176668906362281,
+  "note": "RMS matched for audition only; production does not normalize loudness.",
+  "decoded_wav": {
+    "file": "output/comparisons/v2/ab/window_before.wav",
+    "frames": 2160000,
+    "duration": 45.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.17891454696655273,
+    "rms": 0.02804942479547988,
+    "channel_correlation": 0.3019119100974479
+  }
+}
