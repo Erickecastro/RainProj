@@ -1,0 +1,63 @@
+{
+  "name": "cabin",
+  "rain": {
+    "gain": 0.16,
+    "brightness": 0.5,
+    "variation": 0.12,
+    "texture": "detailed",
+    "micro_rate": 95
+  },
+  "drops": [
+    {
+      "surface": "wood",
+      "rate": 13,
+      "gain": 0.12,
+      "distance": [
+        0.15,
+        0.6
+      ],
+      "pan": [
+        -0.65,
+        0.65
+      ],
+      "acoustics": "room"
+    },
+    {
+      "surface": "glass",
+      "rate": 1.6,
+      "gain": 0.045,
+      "distance": [
+        0.25,
+        0.8
+      ],
+      "pan": [
+        -0.75,
+        0.75
+      ],
+      "acoustics": "room"
+    }
+  ],
+  "environment": {
+    "cutoff": 2400,
+    "gain": 0.65,
+    "interior_cutoff": 5000,
+    "reflections": [
+      [
+        0.019,
+        0.1
+      ],
+      [
+        0.038,
+        0.065
+      ],
+      [
+        0.071,
+        0.04
+      ]
+    ],
+    "room_tone": 0.004,
+    "foliage": 0
+  },
+  "thunder": "none",
+  "wind": 0.025
+}
