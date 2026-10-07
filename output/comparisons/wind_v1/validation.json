@@ -1,0 +1,83 @@
+{
+  "seed": 42,
+  "duration_seconds": 30,
+  "status": "candidate modern wind awaiting listening review",
+  "files": {
+    "legacy_wind_only_30s.wav": {
+      "profile": "legacy",
+      "fixed_audition_gain": 0.49133840194368483,
+      "quality": {
+        "frames": 1440000,
+        "duration_seconds": 30.0,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "format": "WAV",
+        "peak": 0.26132333278656006,
+        "rms": 0.023131570731288863,
+        "size_bytes": 8640044,
+        "sha256": "9b98a2516055e88f3ea44c81ce22f111174c7b615dec0e50c6cef6695ed02d9f",
+        "finite": true,
+        "clipping": false,
+        "measurement": "sample peak and unweighted RMS, not true peak or LUFS"
+      }
+    },
+    "modern_wind_only_30s.wav": {
+      "profile": "modern",
+      "fixed_audition_gain": 1.5471241436442917,
+      "quality": {
+        "frames": 1440000,
+        "duration_seconds": 30.0,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "format": "WAV",
+        "peak": 0.17266333103179932,
+        "rms": 0.0234680148502083,
+        "size_bytes": 8640044,
+        "sha256": "77b7ceada821ecb6b723dcb4d547a4c4f5928129abef8b93b5e0f9ab44481539",
+        "finite": true,
+        "clipping": false,
+        "measurement": "sample peak and unweighted RMS, not true peak or LUFS"
+      }
+    },
+    "legacy_forest_wind_30s.wav": {
+      "profile": "legacy",
+      "fixed_audition_gain": 1.4314807571612074,
+      "quality": {
+        "frames": 1440000,
+        "duration_seconds": 30.0,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "format": "WAV",
+        "peak": 0.24794578552246094,
+        "rms": 0.044914955155856744,
+        "size_bytes": 8640044,
+        "sha256": "3e45b988afaca739e31e7aca8dfcfb8b517a33967419ef6774aa4bc6b5a4dea4",
+        "finite": true,
+        "clipping": false,
+        "measurement": "sample peak and unweighted RMS, not true peak or LUFS"
+      }
+    },
+    "modern_forest_wind_30s.wav": {
+      "profile": "modern",
+      "fixed_audition_gain": 1.3132938433935943,
+      "quality": {
+        "frames": 1440000,
+        "duration_seconds": 30.0,
+        "sample_rate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "format": "WAV",
+        "peak": 0.26589250564575195,
+        "rms": 0.04489802882500365,
+        "size_bytes": 8640044,
+        "sha256": "efd2e9490ad9b2c67301cf1dcc495f31baaa212713736d0f30fa50020dbf53aa",
+        "finite": true,
+        "clipping": false,
+        "measurement": "sample peak and unweighted RMS, not true peak or LUFS"
+      }
+    }
+  }
+}
