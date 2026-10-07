@@ -1,0 +1,6 @@
+# Preserve exact source bytes for production provenance and golden checksums.
+* -text
+
+# Generated audio and source snapshots use Git Large File Storage.
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
