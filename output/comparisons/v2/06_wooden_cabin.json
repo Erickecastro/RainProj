@@ -1,0 +1,98 @@
+{
+  "engine_version": "2",
+  "seed": 123,
+  "duration": 45,
+  "sample_rate": 48000,
+  "frames": 2160000,
+  "channels": 2,
+  "subtype": "PCM_24",
+  "settings": {
+    "name": "wooden-cabin",
+    "rain": {
+      "gain": 0.16,
+      "brightness": 0.5,
+      "variation": 0.12,
+      "texture": "detailed",
+      "micro_rate": 95
+    },
+    "drops": [
+      {
+        "surface": "wood",
+        "rate": 13,
+        "gain": 0.12,
+        "distance": [
+          0.15,
+          0.6
+        ],
+        "pan": [
+          -0.65,
+          0.65
+        ],
+        "acoustics": "room"
+      },
+      {
+        "surface": "glass",
+        "rate": 1.6,
+        "gain": 0.045,
+        "distance": [
+          0.25,
+          0.8
+        ],
+        "pan": [
+          -0.75,
+          0.75
+        ],
+        "acoustics": "room"
+      }
+    ],
+    "environment": {
+      "cutoff": 2400,
+      "gain": 0.65,
+      "interior_cutoff": 5000,
+      "reflections": [
+        [
+          0.019,
+          0.1
+        ],
+        [
+          0.038,
+          0.065
+        ],
+        [
+          0.071,
+          0.04
+        ]
+      ],
+      "room_tone": 0.004,
+      "foliage": 0
+    },
+    "thunder": "none",
+    "wind": 0.025
+  },
+  "thunder_events": [],
+  "drop_events": [
+    {
+      "surface": "wood",
+      "events": 539
+    },
+    {
+      "surface": "glass",
+      "events": 76
+    }
+  ],
+  "peak_before": 0.14467818093313747,
+  "peak": 0.14467818093313747,
+  "rms": 0.019125718714907203,
+  "attenuation_db": 0.0,
+  "decoded_wav": {
+    "file": "output/comparisons/v2/06_wooden_cabin.wav",
+    "frames": 2160000,
+    "duration": 45.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "peak": 0.14467811584472656,
+    "rms": 0.019125718694040148,
+    "channel_correlation": 0.4929463610342139
+  }
+}
