@@ -12,7 +12,7 @@ from rain.thunder import synthesize
 
 class ModernTests(unittest.TestCase):
     def test_defaults_preserve_the_approved_signals(self):
-        reference = json.loads(Path(__file__).with_name('approved_v3_checksums.json').read_text())
+        reference = json.loads((Path(__file__).parent/'fixtures/checksums/modern_v3.json').read_text())
         for preset, checksum in reference['presets'].items():
             with self.subTest(preset=preset):
                 if preset == 'thunder_distant':
