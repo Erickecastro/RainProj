@@ -88,7 +88,7 @@
   "rms": 0.010745854125834387,
   "attenuation_db": 0.0,
   "decoded_wav": {
-    "file": "output/modern/samples/09_wooden-cabin_modern.wav",
+    "file": "assets/audio/ambiences/cabin.wav",
     "frames": 1440000,
     "duration": 30.0,
     "sample_rate": 48000,
