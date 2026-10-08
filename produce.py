@@ -4,7 +4,7 @@ from pathlib import Path
 import secrets
 
 from production.package import create_package, load_package, render_package
-from production.spec import VARIATIONS, make_production, parse_duration
+from production.spec import CONTINUITY_MODES, VARIATIONS, make_production, parse_duration
 from rain.engine import PRESETS
 from rain.models import SYNTHESIS_MODELS
 from rain.wind import PROFILES
@@ -20,6 +20,8 @@ def parser():
     cli.add_argument('--preview-duration', default='180s', type=parse_duration)
     cli.add_argument('--segment-duration', default='20s', type=parse_duration)
     cli.add_argument('--crossfade', default='2s', type=parse_duration)
+    cli.add_argument('--continuity', choices=CONTINUITY_MODES,
+                     help='Defaults to continuous for modern, crossfade for legacy. Crossfade duration is unused in continuous mode.')
     cli.add_argument('--synthesis', choices=SYNTHESIS_MODELS, default='modern')
     cli.add_argument('--wind-profile', choices=PROFILES, default='modern')
     cli.add_argument('--output-root', type=Path, default=Path('output/productions'))
@@ -47,7 +49,7 @@ def main(argv=None):
             for variation in dict.fromkeys(args.variations):
                 spec = make_production(args.preset, variation, seed, args.durations,
                                        args.preview_duration, args.segment_duration, args.crossfade,
-                                       args.synthesis, args.wind_profile)
+                                       args.synthesis, args.wind_profile, args.continuity)
                 directory, _ = create_package(spec, args.output_root)
                 packages.append((directory, spec))
         for directory, spec in packages:
