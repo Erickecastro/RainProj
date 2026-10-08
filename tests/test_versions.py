@@ -10,7 +10,7 @@ from rain.engine import load_preset, render
 
 class VersionTests(unittest.TestCase):
     def test_legacy_signals_are_unchanged(self):
-        references = json.loads(Path(__file__).with_name('legacy_v2_checksums.json').read_text())
+        references = json.loads((Path(__file__).parent/'fixtures/checksums/legacy_v2.json').read_text())
         for preset, checksum in references.items():
             with self.subTest(preset=preset):
                 audio = render(preset, .75, 123, synthesis='legacy')
