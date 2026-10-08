@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "duration_seconds": 30,
+  "purpose": "Isolated audition with fixed gain; not a production input",
+  "profile": "modern",
+  "fixed_audition_gain": 1.5471241436442917,
+  "quality": {
+    "frames": 1440000,
+    "duration_seconds": 30.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "subtype": "PCM_24",
+    "format": "WAV",
+    "peak": 0.17266333103179932,
+    "rms": 0.0234680148502083,
+    "size_bytes": 8640044,
+    "sha256": "77b7ceada821ecb6b723dcb4d547a4c4f5928129abef8b93b5e0f9ab44481539",
+    "finite": true,
+    "clipping": false,
+    "measurement": "sample peak and unweighted RMS, not true peak or LUFS"
+  }
+}
