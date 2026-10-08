@@ -8,7 +8,7 @@ from . import SAMPLE_RATE, DEFAULT_SYNTHESIS, ENGINE_VERSION, noise, drops, thun
 from .surfaces import SURFACES, WET_BANDS, ALIASES as SURFACE_ALIASES
 from .models import SYNTHESIS_MODELS, SYNTHESIS_VERSIONS, normalize_synthesis
 
-PRESET_DIR = Path(__file__).resolve().parent.parent / 'presets'
+PRESET_DIR = Path(__file__).resolve().parent / 'presets'
 BASE_PRESETS = ('gentle-rain', 'window', 'bedroom', 'forest', 'storm', 'car', 'cabin')
 ALIASES = {'rain-window': 'window', 'cozy-bedroom': 'bedroom',
            'forest-rain': 'forest', 'car-rain': 'car', 'wooden-cabin': 'cabin'}
