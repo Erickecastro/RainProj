@@ -1,0 +1,51 @@
+{
+  "weather_seed": 11343578284217582206,
+  "weather_anchors": [
+    {
+      "frame": 0,
+      "gain": 0.9504430272118017
+    },
+    {
+      "frame": 7665241,
+      "gain": 1.0812946884257872
+    }
+  ],
+  "thunder_timing_seed": 10073700572681153553,
+  "thunder_events": [],
+  "segments": [
+    {
+      "index": 0,
+      "start_frame": 0,
+      "seed": 3122887433938622904,
+      "source_frames": 1056000,
+      "written_frames": 960000
+    },
+    {
+      "index": 1,
+      "start_frame": 960000,
+      "seed": 3639015020673874475,
+      "source_frames": 1056000,
+      "written_frames": 960000
+    },
+    {
+      "index": 2,
+      "start_frame": 1920000,
+      "seed": 8451086982641488913,
+      "source_frames": 1056000,
+      "written_frames": 960000
+    }
+  ],
+  "rendered_frames": 2880000,
+  "segment_frames": 960000,
+  "crossfade_frames": 96000,
+  "continuity_mode": "crossfade",
+  "master_gain": 0.7,
+  "fade_frames": 24000,
+  "limited_samples": 0,
+  "peak_safeguard": {
+    "threshold": 0.65,
+    "ceiling": 0.8,
+    "type": "soft attenuation above threshold"
+  },
+  "continuity": "global thunder/weather timeline; rain/filter states bridged by equal-power crossfades"
+}
