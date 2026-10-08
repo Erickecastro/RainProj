@@ -22,7 +22,7 @@ from rain.wind import generate
 class ProductionTests(unittest.TestCase):
     def spec(self, durations=('2s',), preview_seconds='1.3s', variation='gentle'):
         return make_production('bedroom', variation, 123, durations, preview_seconds,
-                               segment_seconds=.4, crossfade_seconds=.08)
+                               segment_seconds=.4, crossfade_seconds=.08, continuity='crossfade')
 
     def test_duration_units_and_invalid_values(self):
         for value, expected in [('1h', 3600), ('3h', 10800), ('8h', 28800), ('10h', 36000),
