@@ -75,7 +75,7 @@
   "rms": 0.016967329791913115,
   "attenuation_db": 0.0,
   "decoded_wav": {
-    "file": "output/modern/samples/07_rain-window_modern.wav",
+    "file": "assets/audio/ambiences/window.wav",
     "frames": 1440000,
     "duration": 30.0,
     "sample_rate": 48000,
