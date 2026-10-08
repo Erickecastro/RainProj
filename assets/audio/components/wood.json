@@ -1351,7 +1351,7 @@
   "rms_target": 0.011113159341964673,
   "purpose": "Isolated audition, fixed gain for comparable RMS and peak <= 0.3",
   "decoded_wav": {
-    "file": "output/comparisons/v3/modern/04_wood_B_modern.wav",
+    "file": "assets/audio/components/wood.wav",
     "frames": 1440000,
     "duration": 30.0,
     "sample_rate": 48000,
