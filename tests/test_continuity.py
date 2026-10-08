@@ -112,9 +112,10 @@ class ContinuityTests(unittest.TestCase):
         legacy = make_production('forest', 'windy', 42, ['10h'], synthesis='legacy')
         self.assertEqual(modern.continuity, 'continuous')
         self.assertEqual(legacy.continuity, 'crossfade')
-        for manifest_path in (Path(__file__).resolve().parent.parent/'output'/'productions').glob('*/manifest.json'):
-            values = json.loads(manifest_path.read_text(encoding='utf-8'))['recipe']
-            self.assertEqual(Production.from_dict(values).to_dict(), values)
+        fixture = Path(__file__).parent/'fixtures/recipes/crossfade.json'
+        values = json.loads(fixture.read_text(encoding='utf-8'))
+        self.assertEqual(Production.from_dict(values).to_dict(), values)
+        self.assertEqual(Production.from_dict(values).continuity, 'crossfade')
         old = make_production('forest', 'windy', 42, ['10h'], continuity='crossfade')
         self.assertNotEqual(modern.identifier, old.identifier)
         self.assertEqual(Production.from_dict(modern.to_dict()).continuity, 'continuous')
