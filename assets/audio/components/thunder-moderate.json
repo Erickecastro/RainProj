@@ -13,7 +13,7 @@
   "rms_target": 0.013484390703200264,
   "purpose": "Isolated audition, fixed gain for comparable RMS and peak <= 0.3",
   "decoded_wav": {
-    "file": "output/comparisons/v3/modern/06_thunder_moderate_B_modern.wav",
+    "file": "assets/audio/components/thunder-moderate.wav",
     "frames": 1440000,
     "duration": 30.0,
     "sample_rate": 48000,
