@@ -9,7 +9,7 @@ import numpy as np
 import scipy
 import soundfile as sf
 
-from rain import SAMPLE_RATE
+from rain import ENGINE_VERSION, SAMPLE_RATE
 from . import PIPELINE_VERSION
 from .quality import file_hash, validate_wav
 from .spec import Production, digest
@@ -42,7 +42,7 @@ def source_files():
 
 def provenance():
     checksums = {path.relative_to(ROOT).as_posix(): file_hash(path) for path in source_files()}
-    return dict(engine_version='3.3', pipeline_version=PIPELINE_VERSION,
+    return dict(engine_version=ENGINE_VERSION, pipeline_version=PIPELINE_VERSION,
                 runtime=runtime(), source_files=checksums, source_digest=digest(checksums))
 
 
