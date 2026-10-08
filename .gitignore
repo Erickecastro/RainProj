@@ -22,3 +22,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Generated audio, packages and reports (curated references live in assets/)
+/var/
+
+# Python packaging artifacts
+*.egg-info/
+/build/
+/dist/
