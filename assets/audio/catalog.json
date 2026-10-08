@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "purpose": "Listening references only; synthesis never reads these WAVs",
+  "assets": [
+    {
+      "path": "ambiences/window.wav",
+      "metadata": "ambiences/window.json",
+      "label": "Chuva na janela",
+      "status": "approved",
+      "sha256": "7ba809f3729102b9b55fc476d606859e5b5fa575c3bf1ab8b3886c7d84070778"
+    },
+    {
+      "path": "ambiences/car.wav",
+      "metadata": "ambiences/car.json",
+      "label": "Chuva dentro do carro",
+      "status": "approved",
+      "sha256": "818703d60c5eac0790866c5fc7cb5ea709a14e707e16d28b0f686b0f0340785a"
+    },
+    {
+      "path": "ambiences/cabin.wav",
+      "metadata": "ambiences/cabin.json",
+      "label": "Chuva na cabana",
+      "status": "approved",
+      "sha256": "11e76844ac14d938a413bbd42fde4e50b663883d51910cd017a7393a0e4f36cd"
+    },
+    {
+      "path": "components/rain.wav",
+      "metadata": "components/rain.json",
+      "label": "Chuva isolada",
+      "status": "approved",
+      "sha256": "0ebf0825357743a16ed296eafc7d9d0385a3c9808c924932fa9982d2a9d5e5d9"
+    },
+    {
+      "path": "components/glass.wav",
+      "metadata": "components/glass.json",
+      "label": "Contatos no vidro",
+      "status": "approved",
+      "sha256": "5a65af78acba8ae988a2b726ffd40b5500d6bccddd08c0b604de8319c1daad2c"
+    },
+    {
+      "path": "components/car-roof.wav",
+      "metadata": "components/car-roof.json",
+      "label": "Contatos no teto do carro",
+      "status": "approved",
+      "sha256": "988da8aa14fb3c8768420481d4a2b4561eb354d05bc1b89a476376e51ff268d0"
+    },
+    {
+      "path": "components/wood.wav",
+      "metadata": "components/wood.json",
+      "label": "Contatos na madeira",
+      "status": "approved",
+      "sha256": "e1db5dd2d2673875c4e1dbb6eb491e351913c30aad69d1c79070eee4949af8ad"
+    },
+    {
+      "path": "components/thunder-distant.wav",
+      "metadata": "components/thunder-distant.json",
+      "label": "Trovão distante",
+      "status": "approved",
+      "sha256": "91eaf447cc871be82d0f7fe4c783151fbf22b2f3581f8669afa0c151c40cd890"
+    },
+    {
+      "path": "components/thunder-moderate.wav",
+      "metadata": "components/thunder-moderate.json",
+      "label": "Trovão moderado",
+      "status": "approved",
+      "sha256": "7fb5846a52e7773f46d5490f60a812fe5ab58ae6b6313522fd2ef6b4cb487627"
+    },
+    {
+      "path": "components/wind.wav",
+      "metadata": "components/wind.json",
+      "label": "Vento moderno isolado",
+      "status": "candidate",
+      "sha256": "77b7ceada821ecb6b723dcb4d547a4c4f5928129abef8b93b5e0f9ab44481539"
+    }
+  ]
+}
