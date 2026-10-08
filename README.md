@@ -180,7 +180,7 @@ Os pares de 30 s ficam em `output/comparisons/wind_v1/`. O gerador direto manté
 
 ## Produções locais do MizuDrop
 
-`production/` é uma camada acima do motor, sem substituir os presets. `spec.py` resolve controles pela mesma função usada no gerador; `stream.py` compõe segmentos e eventos; `quality.py` valida os WAVs; `package.py` registra arquivos, proveniência, sugestões de metadata e aprovação. `produce.py` oferece a CLI.
+`production/` é uma camada acima do motor, sem substituir os presets. `spec.py` resolve controles pela mesma função usada no gerador; `stream.py` compõe segmentos e eventos; `quality.py` valida os WAVs; `package.py` registra arquivos, proveniência, sugestões de metadata e aprovação. `produce.py` oferece a CLI. A pipeline 1.1 usa o motor 3.4 e adiciona a cena contínua moderna em `rain/continuous.py`, com estados DSP em `rain/state.py`.
 
 Para gerar somente os previews pedidos (180 s por padrão):
 
@@ -220,9 +220,24 @@ output/productions/<preset>-<variation>-seed<seed>-<recipe-hash>/
 
 Um pedido `1h 3h 8h 10h` cria um único master de 10 h por variação. As edições menores são cues de início/duração sobre esse master e um fade de saída a aplicar numa exportação futura. Não são WAVs menores já exportados. As sugestões de metadata e os cues preparam a integração futura com FFmpeg; vídeo e publicação não estão implementados.
 
-Cada segmento de chuva recebe uma seed derivada diferente. O tamanho padrão é 20 s, com 2 s extras para crossfade de potência igual; isso limita os buffers de áudio à duração do segmento, em vez de horas. Nenhum WAV curto é repetido. Os estados de filtros/chuva ainda reiniciam nos segmentos e são ligados por crossfade; não há uma simulação física contínua desses estados. Intensidade lenta e trovões usam uma timeline global. Caudas de trovão atravessam segmentos sem reiniciar. Os dados de timeline crescem com a duração, mas o áudio é escrito incrementalmente.
+O modo padrão das produções modernas é `--continuity continuous`. A cena conserva filtros, envelopes, streams aleatórios, microimpactos, gotas, tom de sala e reflexões ao longo de todo o render. O tamanho padrão de segmento é 20 s e controla os buffers de escrita. Trocar esse tamanho mantém o mesmo áudio: os segmentos não recebem novas seeds, não normalizam seu volume e não precisam de crossfades. Os modelos de contato são compartilhados com o motor aprovado. O vento moderno usa uma calibração fixa pela energia da resposta dos filtros, substituindo a medição de desvio padrão por segmento.
+
+`--continuity crossfade` mantém o caminho anterior, com seeds derivadas por segmento e sobreposição de potência igual. Esse modo continua sendo o padrão para a família `legacy`; as texturas clássica/detalhada ainda não possuem um renderizador com estado persistente. O vento `legacy` pode ser usado na cena contínua de chuva moderna. `--crossfade` só é aplicado no modo crossfade.
+
+Nenhum WAV curto é repetido. Intensidade lenta e trovões usam uma timeline global nos dois modos, e caudas de trovão atravessam os segmentos sem reiniciar. O áudio e os buffers DSP ficam limitados à duração do segmento e às caudas ativas; os dados de timeline crescem com a duração. Os estados são mantidos durante a geração; retomada de processos interrompidos continua sendo uma etapa futura.
 
 O preview reproduz o início do master com a mesma configuração e seeds, exceto pelo fade final de 0,5 s. Eventos continuam aleatórios: um preview curto de `distant-thunder` pode não conter trovões. Seeds derivadas, configuração resolvida, versões, runtime e hashes do código são registrados. Reproduzir exige o mesmo código e dependências; alterações são detectadas e recusadas. O snapshot serve para restaurar esse ambiente separadamente, não para executar código automaticamente.
+
+As receitas modernas novas registram `continuity: continuous` e têm IDs diferentes das receitas anteriores. As receitas antigas sem esse campo continuam representando o modo crossfade; seus previews e snapshots são preservados. Para renderizar uma receita histórica sob seu código original, restaure o snapshot em um diretório separado. O gerador direto `rain_generator.py` mantém seus sinais aprovados e não muda automaticamente para a cena contínua.
+
+Para avaliar a continuidade e gerar um preview novo:
+
+```powershell
+python tools/generate_continuity_review.py
+python produce.py --preset forest --variation windy --durations 1h 3h 8h 10h --seed 42 --preview --continuity continuous
+```
+
+Os pares de avaliação ficam em `output/comparisons/continuity_v1/`, com 60 s, versões crossfade/contínua e ganho fixo de audição aproximando o RMS. Examine especialmente 20 s e 40 s, onde o caminho anterior troca de fonte. A avaliação auditiva complementa os testes de igualdade sample a sample entre leituras de tamanhos diferentes.
 
 WAVs são stereo 48 kHz / PCM24. Masters acima do limite RIFF usam RF64 com extensão `.wav` (8 h ≈ 8,29 GB; 10 h ≈ 10,37 GB). A compatibilidade RF64 depende do player. A escrita usa arquivos `.partial.wav`; somente uma geração validada vira o arquivo final. O controle de qualidade confere duração por frames, canais, sample rate, subtype/container, tamanho, samples finitos, clipping/headroom, sample peak, RMS e SHA256. Não mede true peak ou LUFS. Samples NaN/Inf são rejeitados antes da codificação PCM.
 
