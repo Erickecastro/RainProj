@@ -88,7 +88,7 @@
   "rms": 0.007842548557585748,
   "attenuation_db": 0.0,
   "decoded_wav": {
-    "file": "output/modern/samples/08_car-rain_modern.wav",
+    "file": "assets/audio/ambiences/car.wav",
     "frames": 1440000,
     "duration": 30.0,
     "sample_rate": 48000,
