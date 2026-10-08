@@ -21,13 +21,17 @@ VARIATIONS = {
     'deep-sleep': {'intensity': 'gentle', 'thunder': 'none', 'wind': 'none', 'mood': 'deep-sleep'},
     'windy': {'intensity': 'medium', 'thunder': 'none', 'wind': 'medium', 'mood': 'natural'},
 }
+CONTINUITY_MODES = ('continuous', 'crossfade')
 
 
 def parse_duration(value):
-    match = re.fullmatch(r'\s*(\d+(?:\.\d+)?|\.\d+)\s*([smh]?)\s*', str(value), re.I)
-    if not match:
-        raise ValueError('Use seconds, minutes or hours, e.g. 30s, 3m, 8h')
-    seconds = float(match[1]) * {'': 1, 's': 1, 'm': 60, 'h': 3600}[match[2].lower()]
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        seconds = float(value)
+    else:
+        match = re.fullmatch(r'\s*(\d+(?:\.\d+)?|\.\d+)\s*([smh]?)\s*', str(value), re.I)
+        if not match:
+            raise ValueError('Use seconds, minutes or hours, e.g. 30s, 3m, 8h')
+        seconds = float(match[1]) * {'': 1, 's': 1, 'm': 60, 'h': 3600}[match[2].lower()]
     if not math.isfinite(seconds) or not 1/SAMPLE_RATE <= seconds <= 7*24*3600:
         raise ValueError('Duration must be at least one sample and at most seven days')
     return round(seconds*SAMPLE_RATE)/SAMPLE_RATE
@@ -57,6 +61,7 @@ class Production:
     wind_profile: str
     parameters: dict
     settings: dict
+    continuity: str = 'crossfade'
 
     @property
     def maximum_frames(self):
@@ -67,7 +72,10 @@ class Production:
         return f'{self.preset}-{self.variation}-seed{self.seed}-{digest(self.to_dict())[:10]}'
 
     def to_dict(self):
-        return asdict(self)
+        result = asdict(self)
+        if self.continuity == 'crossfade':
+            result.pop('continuity')  # Preserve the original recipe schema/digest.
+        return result
 
     @classmethod
     def from_dict(cls, values):
@@ -86,17 +94,25 @@ class Production:
             raise ValueError('Invalid production durations')
         if not math.isfinite(self.segment_seconds) or not .05 <= self.segment_seconds <= 60:
             raise ValueError('Segment duration must be between 0.05 and 60 seconds')
-        if not math.isfinite(self.crossfade_seconds) or not 0 < self.crossfade_seconds < self.segment_seconds/2:
+        if self.continuity not in CONTINUITY_MODES:
+            raise ValueError('Unknown continuity mode')
+        if not math.isfinite(self.crossfade_seconds) or self.crossfade_seconds <= 0:
+            raise ValueError('Crossfade duration must be positive and finite')
+        if self.continuity == 'crossfade' and self.crossfade_seconds >= self.segment_seconds/2:
             raise ValueError('Crossfade must be positive and shorter than half a segment')
         if parse_duration(self.preview_seconds) != self.preview_seconds:
             raise ValueError('Invalid preview duration')
         if self.synthesis != normalize_synthesis(self.synthesis) or self.wind_profile not in WIND_PROFILES:
             raise ValueError('Invalid synthesis configuration')
         validate_preset(self.settings)
+        layers = self.settings['drops'] if isinstance(self.settings['drops'], list) else [self.settings['drops']]
+        if self.continuity == 'continuous' and (self.settings['rain'].get('texture') != 'field'
+                                                or any(layer.get('model') == 'classic' for layer in layers)):
+            raise ValueError('Continuous mode requires field rain and surface impacts; use crossfade for legacy')
 
 
 def make_production(preset, variation, seed, durations, preview_seconds=180,
-                    segment_seconds=20, crossfade_seconds=2, synthesis='modern', wind_profile='modern'):
+                    segment_seconds=20, crossfade_seconds=2, synthesis='modern', wind_profile='modern', continuity=None):
     if variation not in VARIATIONS:
         raise ValueError('Unknown variation')
     family = normalize_synthesis(synthesis)
@@ -123,6 +139,7 @@ def make_production(preset, variation, seed, durations, preview_seconds=180,
     spec = Production(canonical_preset, variation, seed,
                       derive_seed(seed, f'production:{canonical_preset}:{variation}'), normalized_durations,
                       parse_duration(preview_seconds), parse_duration(segment_seconds),
-                      parse_duration(crossfade_seconds), family, wind_profile, parameters, settings)
+                      parse_duration(crossfade_seconds), family, wind_profile, parameters, settings,
+                      continuity if continuity is not None else ('continuous' if family == 'modern' else 'crossfade'))
     spec.validate()
     return spec
