@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import SAMPLE_RATE, DEFAULT_SYNTHESIS, noise, drops, thunder, wind, environments, mixer
+from . import SAMPLE_RATE, DEFAULT_SYNTHESIS, ENGINE_VERSION, noise, drops, thunder, wind, environments, mixer
 from .surfaces import SURFACES, WET_BANDS, ALIASES as SURFACE_ALIASES
 from .models import SYNTHESIS_MODELS, SYNTHESIS_VERSIONS, normalize_synthesis
 
@@ -159,7 +159,7 @@ def render(preset='gentle-rain', duration=60, seed=42, intensity=None,
     notify('Mixando e controlando picos...')
     audio = mixer.finish(audio, apply_fades=apply_fades)
     if metadata is not None:
-        metadata.update(engine_version='3.3', synthesis=synthesis, wind_profile=wind_profile,
+        metadata.update(engine_version=ENGINE_VERSION, synthesis=synthesis, wind_profile=wind_profile,
                         synthesis_version=SYNTHESIS_VERSIONS[synthesis], seed=seed, duration=duration,
                         sample_rate=SAMPLE_RATE, frames=samples, channels=2,
                         subtype='PCM_24', settings=settings, thunder_events=thunder_events,
